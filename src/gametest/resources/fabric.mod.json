@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "rustjaw-test",
+	"version": "1.0.0",
+	"name": "Rustjaw client game tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.rustjaw.test.RustjawClientGameTest"]
+	},
+	"depends": {"rustjaw": "*"}
+}

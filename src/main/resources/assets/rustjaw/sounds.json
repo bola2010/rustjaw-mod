@@ -1,0 +1,98 @@
+{
+  "jumpscare": {
+    "subtitle": "subtitles.rustjaw.jumpscare",
+    "sounds": [
+      "rustjaw:jumpscare_scream_1",
+      "rustjaw:jumpscare_scream_2"
+    ]
+  },
+  "footstep": {
+    "subtitle": "subtitles.rustjaw.footstep",
+    "sounds": [
+      "rustjaw:footstep_1",
+      "rustjaw:footstep_2",
+      "rustjaw:footstep_3"
+    ]
+  },
+  "servo": {
+    "subtitle": "subtitles.rustjaw.servo",
+    "sounds": [
+      "rustjaw:servo_1",
+      "rustjaw:servo_2"
+    ]
+  },
+  "jaw_clack": {
+    "subtitle": "subtitles.rustjaw.jaw_clack",
+    "sounds": [
+      "rustjaw:jaw_clack"
+    ]
+  },
+  "stinger": {
+    "subtitle": "subtitles.rustjaw.stinger",
+    "sounds": [
+      "rustjaw:stinger"
+    ]
+  },
+  "music_box": {
+    "subtitle": "subtitles.rustjaw.music_box",
+    "sounds": [
+      {
+        "name": "rustjaw:music_box",
+        "stream": true
+      }
+    ]
+  },
+  "whisper": {
+    "subtitle": "subtitles.rustjaw.whisper",
+    "sounds": [
+      "rustjaw:whisper_1",
+      "rustjaw:whisper_2",
+      "rustjaw:whisper_3"
+    ]
+  },
+  "static_burst": {
+    "subtitle": "subtitles.rustjaw.static_burst",
+    "sounds": [
+      "rustjaw:static_burst"
+    ]
+  },
+  "heartbeat": {
+    "subtitle": "subtitles.rustjaw.heartbeat",
+    "sounds": [
+      "rustjaw:heartbeat"
+    ]
+  },
+  "ambient_drone": {
+    "subtitle": "subtitles.rustjaw.ambient_drone",
+    "sounds": [
+      {
+        "name": "rustjaw:ambient_drone",
+        "stream": true
+      }
+    ]
+  },
+  "distant_bang": {
+    "subtitle": "subtitles.rustjaw.distant_bang",
+    "sounds": [
+      "rustjaw:distant_bang"
+    ]
+  },
+  "hurt": {
+    "subtitle": "subtitles.rustjaw.hurt",
+    "sounds": [
+      "rustjaw:hurt"
+    ]
+  },
+  "death": {
+    "subtitle": "subtitles.rustjaw.death",
+    "sounds": [
+      "rustjaw:death"
+    ]
+  },
+  "remote_click": {
+    "subtitle": "subtitles.rustjaw.remote_click",
+    "sounds": [
+      "rustjaw:remote_click"
+    ]
+  }
+}

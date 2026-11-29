@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "R": "minecraft:redstone_torch",
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    " R ",
+    "IGI",
+    "ICI"
+  ],
+  "result": {
+    "id": "rustjaw:showtime_remote"
+  }
+}

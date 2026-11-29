@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "rustjaw",
+	"version": "${version}",
+	"name": "Rustjaw: Night Shift",
+	"description": "An original haunted animatronic stalks you through the dark. Includes jumpscares, a haunted ambience and the Showtime Remote.",
+	"authors": [
+		"Rustjaw Team"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/rustjaw/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.rustjaw.Rustjaw"
+		],
+		"client": [
+			"dev.rustjaw.client.RustjawClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"mixins": [
+		{
+			"config": "rustjaw.client.mixins.json",
+			"environment": "client"
+		}
+	]
+}
