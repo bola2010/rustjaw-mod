@@ -10,7 +10,7 @@ Every player needs the mod on their client:
 
 1. Install **Fabric Loader 0.20.1+** for Minecraft 26.3 (https://fabricmc.net/use/).
 2. Put these in `.minecraft/mods`:
-   - `rustjaw-1.0.0.jar` from this repo's Releases page
+   - `rustjaw-1.0.1.jar` from this repo's Releases page
    - **Fabric API** `0.167.0+26.3` (https://modrinth.com/mod/fabric-api)
 3. Launch the *Fabric 26.3* profile and join the server.
 
@@ -58,7 +58,7 @@ There's also a **Rustjaw Spawn Egg** in the Spawn Eggs creative tab.
 ## Building
 
 ```
-./gradlew build                 # -> build/libs/rustjaw-1.0.0.jar (needs JDK 25)
+./gradlew build                 # -> build/libs/rustjaw-1.0.1.jar (needs JDK 25)
 ./gradlew runClientGameTest     # end-to-end test on a real client + dedicated server
 ```
 

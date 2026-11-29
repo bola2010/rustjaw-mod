@@ -6,7 +6,10 @@ import dev.rustjaw.network.RemoteActionPayload;
 import dev.rustjaw.registry.RustjawEntities;
 import dev.rustjaw.registry.RustjawSounds;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -19,16 +22,43 @@ import net.minecraft.world.entity.EntitySpawnReason;
 /** Shared server-side actions used by the remote and by /rustjaw. */
 public final class RustjawActions {
 	public static final int MAX_AWAKE = 3;
+	/** Minimum ticks between two remote actions from the same player. */
+	private static final int PLAYER_COOLDOWN_TICKS = 20;
+	/** Minimum ticks between two haunt toggles server-wide (each one runs commands and writes a file). */
+	private static final int HAUNT_TOGGLE_COOLDOWN_TICKS = 100;
+
+	private static final Map<UUID, Integer> LAST_ACTION_TICK = new HashMap<>();
+	private static int lastHauntToggleTick = Integer.MIN_VALUE / 2;
 
 	private RustjawActions() {
 	}
 
+	public static void forget(UUID player) {
+		LAST_ACTION_TICK.remove(player);
+	}
+
+	/**
+	 * Remote packets come from any player holding the (craftable) remote, so every
+	 * action is rate limited per player, and the world-wide haunt toggle also globally.
+	 */
 	public static void handleRemote(ServerPlayer player, int action) {
+		MinecraftServer server = player.level().getServer();
+		int now = server.getTickCount();
+		Integer last = LAST_ACTION_TICK.get(player.getUUID());
+		if (last != null && now - last < PLAYER_COOLDOWN_TICKS) {
+			return;
+		}
+		LAST_ACTION_TICK.put(player.getUUID(), now);
+
 		switch (action) {
 			case RemoteActionPayload.SUMMON_HUNT -> summon(player, false);
 			case RemoteActionPayload.SUMMON_BEHIND -> summon(player, true);
 			case RemoteActionPayload.TOGGLE_HAUNT -> {
-				MinecraftServer server = player.level().getServer();
+				if (now - lastHauntToggleTick < HAUNT_TOGGLE_COOLDOWN_TICKS) {
+					player.sendOverlayMessage(Component.translatable("message.rustjaw.wait").withStyle(ChatFormatting.GRAY));
+					return;
+				}
+				lastHauntToggleTick = now;
 				HauntManager.setActive(server, !HauntManager.isActive(server));
 			}
 			case RemoteActionPayload.DISMISS -> dismissAll(player.level().getServer(), player);

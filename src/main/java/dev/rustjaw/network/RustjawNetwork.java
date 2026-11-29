@@ -28,6 +28,7 @@ public final class RustjawNetwork {
 
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
 			sender.sendPacket(new HauntStatePayload(HauntManager.isActive(server))));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> RustjawActions.forget(handler.getPlayer().getUUID()));
 	}
 
 	public static void sendJumpscare(ServerPlayer player, int intensity) {

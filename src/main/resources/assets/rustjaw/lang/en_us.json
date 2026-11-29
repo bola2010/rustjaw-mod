@@ -46,5 +46,6 @@
   "subtitles.rustjaw.distant_bang": "Something slams far away",
   "subtitles.rustjaw.hurt": "Rustjaw clanks",
   "subtitles.rustjaw.death": "Rustjaw powers down",
-  "subtitles.rustjaw.remote_click": "Remote clicks"
+  "subtitles.rustjaw.remote_click": "Remote clicks",
+  "message.rustjaw.wait": "The remote is still recharging..."
 }
